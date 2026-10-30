@@ -6,7 +6,7 @@ Kairos is the official website for Kai Digital Lab (K-LAB), built with Astro 5.0
 
 ## Tech Stack
 
-- **Framework:** Astro 5.0+ (SSR mode with Cloudflare adapter)
+- **Framework:** Astro 5.0+ (fully static output, no adapter; see ADR-0009)
 - **Styling:** Tailwind CSS v3 with dark mode (`class` strategy)
 - **State:** Nano Stores (atom + persistentAtom)
 - **Type Safety:** TypeScript strict mode
