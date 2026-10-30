@@ -29,7 +29,7 @@ const resolvedPlans = plans.map((plan) => ({
     examples: plan.exampleThemes.flatMap(({ category, id }) => {
         const title = themeNames.get(`${category}/${id}`);
         return title
-            ? [{ title, href: `/${lang}/explore/${category}/${id}` }]
+            ? [{ title, href: `/${lang}/explore/${category}/${id}/` }]
             : [];
     }),
 }));

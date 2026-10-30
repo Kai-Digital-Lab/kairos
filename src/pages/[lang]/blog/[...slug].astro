@@ -9,8 +9,6 @@ import "@fontsource-variable/space-grotesk";
 import "@fontsource/space-mono/latin-400.css";
 import "@fontsource/space-mono/latin-700.css";
 
-export const prerender = true;
-
 export async function getStaticPaths() {
     const posts = await getCollection("blog");
     return posts.map((post) => ({
@@ -21,10 +19,6 @@ export async function getStaticPaths() {
 
 const { lang } = Astro.params;
 const { post } = Astro.props;
-
-if (!post) {
-    return Astro.redirect("/404");
-}
 
 const { Content, headings } = await render(post);
 
@@ -55,8 +49,9 @@ const latinWords = post.body
 const minutes = Math.max(1, Math.round(latinWords / 200 + cjkChars / 400));
 
 // SEO Logic
+// The Blog stays out of search until its posts are ready.
 const isDraft = post.data.isDraft;
-const robots = isDraft ? "noindex, nofollow" : "index, follow";
+const robots = isDraft ? "noindex, nofollow" : "noindex, follow";
 const canonicalURL = post.data.canonicalURL;
 const dateLocale = lang === "zh-tw" ? "zh-TW" : "en-US";
 
@@ -86,14 +81,14 @@ const measure = lang === "zh-tw" ? "max-w-[34em]" : "max-w-[70ch]";
 
 // Toggle URL: link to translated post if exists, otherwise fallback to blog list
 const toggleUrl = translatedPost
-    ? `/${targetLang}/blog/${translatedPost.slug}`
+    ? `/${targetLang}/blog/${translatedPost.slug}/`
     : `/${targetLang}/blog/`;
 
 // hreflang only pairs real translations; the toggle fallback above is a list page.
 const alternatePaths = translatedPost
     ? {
           [post.data.language]: Astro.url.pathname,
-          [targetLang]: `/${targetLang}/blog/${translatedPost.slug}`,
+          [targetLang]: `/${targetLang}/blog/${translatedPost.slug}/`,
       }
     : {};
 ---
@@ -246,7 +241,7 @@ const alternatePaths = translatedPost
                             translatedPost && (
                                 <div class="mt-6">
                                     <a
-                                        href={`/${targetLang}/blog/${translatedPost.slug}`}
+                                        href={`/${targetLang}/blog/${translatedPost.slug}/`}
                                         class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors border border-slate-200 dark:border-slate-700"
                                     >
                                         <svg

@@ -1,0 +1,12 @@
+# Keep category targets in sync with the first theme in src/content/themes/.
+/ /en/ 302
+/en/explore/portfolio /en/explore/portfolio/VisualDesigner/ 302
+/en/explore/ecommerce /en/explore/ecommerce/FashionLuxury/ 302
+/en/explore/corporate /en/explore/corporate/LawAccountingFirm/ 302
+/en/explore/content-news /en/explore/content-news/TechFinanceReview/ 302
+/en/explore/software /en/explore/software/FreemiumSoftware/ 302
+/zh-tw/explore/portfolio /zh-tw/explore/portfolio/VisualDesigner/ 302
+/zh-tw/explore/ecommerce /zh-tw/explore/ecommerce/FashionLuxury/ 302
+/zh-tw/explore/corporate /zh-tw/explore/corporate/LawAccountingFirm/ 302
+/zh-tw/explore/content-news /zh-tw/explore/content-news/TechFinanceReview/ 302
+/zh-tw/explore/software /zh-tw/explore/software/FreemiumSoftware/ 302

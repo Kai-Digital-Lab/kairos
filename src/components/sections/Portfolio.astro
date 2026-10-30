@@ -248,7 +248,7 @@ const t = translations[lang as keyof typeof translations] || translations.en;
                             <div class="flex flex-wrap gap-2 mb-6">
                                 {card.themes.map((theme, index) => (
                                     <a
-                                        href={`/${lang}/explore/${card.slug}/${theme.id}`}
+                                        href={`/${lang}/explore/${card.slug}/${theme.id}/`}
                                         data-chip
                                         class={`text-xs px-2.5 py-1 rounded-full transition-colors duration-300 ${
                                             index === 0

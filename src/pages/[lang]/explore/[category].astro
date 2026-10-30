@@ -1,26 +1,19 @@
 ---
-import { getEntry, getCollection } from "astro:content";
+import { getCollection } from "astro:content";
 
-// export const prerender = true;
-
-const { lang, category } = Astro.params;
-
-// Fetch themes from Content Collections
-const entryId = `${category}-${lang}`;
-const entry = await getEntry("themes", entryId);
-const themes = entry ? entry.data : [];
-const defaultThemeId = themes[0]?.id || "VisualDesigner"; // Fallback safe
-
-// Redirect to the first theme
-if (lang && category) {
-    return Astro.redirect(`/${lang}/explore/${category}/${defaultThemeId}`);
+// Redirects each category to its first theme.
+export async function getStaticPaths() {
+    const entries = await getCollection("themes");
+    return entries.flatMap((entry) => {
+        const [, category, lang] = entry.id.match(/^(.+)-(en|zh-tw)$/) ?? [];
+        const firstTheme = entry.data[0];
+        if (!category || !lang || !firstTheme) return [];
+        return [{ params: { lang, category }, props: { themeId: firstTheme.id } }];
+    });
 }
 
-return Astro.redirect("/404");
----
+const { lang, category } = Astro.params;
+const { themeId } = Astro.props;
 
-<!-- 
-    This page is now a redirector. 
-    It ensures that visiting /[lang]/explore/[category] automatically 
-    takes the user to the first theme in that category.
--->
+return Astro.redirect(`/${lang}/explore/${category}/${themeId}/`);
+---

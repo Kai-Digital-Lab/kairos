@@ -14,7 +14,7 @@ interface Props {
 const { themes, activeThemeId, lang, category } = Astro.props;
 
 function getThemeLink(lang: string, category: string, themeId: string) {
-    return `/${lang}/explore/${category}/${themeId}`;
+    return `/${lang}/explore/${category}/${themeId}/`;
 }
 
 const categories = [

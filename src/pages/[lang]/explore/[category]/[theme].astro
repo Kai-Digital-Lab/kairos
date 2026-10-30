@@ -1,7 +1,8 @@
 ---
 import PageLayout from "@/layouts/PageLayout.astro";
 import ThemeDock from "@/components/domain/theme/ThemeDock.astro";
-import { getEntry } from "astro:content";
+import type { InferGetStaticPropsType } from "astro";
+import { getCollection, getEntry } from "astro:content";
 import type { ProjectData } from "@/stores/portfolio.store";
 
 // Portfolio Components
@@ -74,23 +75,23 @@ const ComponentMap = {
     FintechDataLayout,
 };
 
-const { lang, category, theme } = Astro.params;
-
-// Fetch themes from Content Collections
-// IDs are formatted as `${category}-${lang}` (e.g., 'portfolio-en')
-const entryId = `${category}-${lang}`;
-const entry = await getEntry("themes", entryId);
-
-if (!entry) {
-    return Astro.redirect("/404");
+export async function getStaticPaths() {
+    // IDs are formatted as `${category}-${lang}` (e.g., 'portfolio-en')
+    const entries = await getCollection("themes");
+    return entries.flatMap((entry) => {
+        const [, category, lang] = entry.id.match(/^(.+)-(en|zh-tw)$/) ?? [];
+        if (!category || !lang) return [];
+        return entry.data.map((theme) => ({
+            params: { lang, category, theme: theme.id },
+            props: { themes: entry.data, activeTheme: theme },
+        }));
+    });
 }
 
-const themes = entry.data;
-const activeTheme = themes.find((t) => t.id === theme);
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
-if (!lang || !category || !activeTheme) {
-    return Astro.redirect("/404");
-}
+const { lang, category } = Astro.params;
+const { themes, activeTheme } = Astro.props;
 
 // Portfolio layouts render from the shared projects collection (ADR-0008).
 // Locale-split entries mirror the themes pattern: projects-en / projects-zh-tw.
@@ -123,6 +124,7 @@ const contactHref = `/${lang}/?demo=${encodeURIComponent(activeTheme.name)}#cont
     title={`${activeTheme.name} | ${t.demoLabel} | K@i DIGITAL LAB`}
     description={activeTheme.description}
     lang={lang}
+    robots="noindex, follow"
 >
     <div class="pt-20 min-h-screen bg-slate-50 dark:bg-slate-900">
         <div class="max-w-7xl mx-auto px-4 py-8">
